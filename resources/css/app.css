@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   Custom lightweight animations
+   =========================== */
+
+@keyframes fade-in-up {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+	0% { transform: scale(1); }
+	50% { transform: scale(1.01); }
+	100% { transform: scale(1); }
+}
+
+.animate-fade-in-up {
+	animation: fade-in-up 360ms cubic-bezier(.22,.9,.3,1) both;
+}
+
+.animate-pulse-soft {
+	animation: pulse-soft 2.4s ease-in-out infinite;
+}
+
+.transition-smooth {
+	transition: all 220ms cubic-bezier(.22,.9,.3,1);
+}
+
+.card-tilt:hover {
+	transform: translateY(-4px) rotateX(0.4deg);
+}
+
+/* ===========================
+   Accessibility focus ring
+   =========================== */
+
+.focus-ring:focus {
+	outline: none;
+	box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+}
+
+/* ===========================
+   Theme variables
+   =========================== */
+
+:root {
+	--bg-accent-1: 220 80% 95%; /* h s% l% in hsl via Tailwind-ish tokens */
+	--bg-accent-2: 260 70% 95%;
+	--theme-pale: #EFFAFD; /* pale blue */
+	--theme-dark: #4A8BDF; /* dark blue */
+	--theme-purple: #A0006D; /* purple */
+	--focus-ring-color: rgba(74,139,223,0.16);
+}
+
+/* ===========================
+   Background animated gradient
+   =========================== */
+
+@keyframes bg-pan {
+	0% { transform: translate3d(-10%, -5%, 0) scale(1); }
+	50% { transform: translate3d(10%, 5%, 0) scale(1.03); }
+	100% { transform: translate3d(-10%, -5%, 0) scale(1); }
+}
+
+.bg-animated {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none; /* don't intercept clicks */
+	overflow: hidden;
+}
+
+.bg-animated::before {
+	content: '';
+	position: absolute;
+	left: -25%;
+	top: -25%;
+	width: 150%;
+	height: 150%;
+	background:
+		radial-gradient(circle at 10% 20%, rgba(74,139,223,0.06), transparent 12%),
+		radial-gradient(circle at 80% 80%, rgba(74,139,223,0.04), transparent 14%),
+		radial-gradient(circle at 60% 30%, rgba(160,0,109,0.03), transparent 18%),
+		radial-gradient(circle at 30% 70%, rgba(74,139,223,0.02), transparent 20%);
+	transform-origin: center;
+	animation: bg-pan 12s linear infinite;
+	filter: blur(24px) saturate(105%);
+}
+
+/* ===========================
+   Reduce motion preference
+   =========================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-fade-in-up,
+	.animate-pulse-soft,
+	.bg-animated::before {
+		animation: none !important;
+	}
+
+	.focus-ring:focus {
+		box-shadow: 0 0 0 6px var(--focus-ring-color);
+	}
+}
+
+/* ===========================
+   Layering: content above animated bg
+   =========================== */
+
+.content-above-bg {
+	position: relative;
+	z-index: 10;
+}
+
+/* ===========================
+   Button utilities
+   =========================== */
+
+.btn-primary {
+	background: var(--theme-purple);
+	color: white;
+	padding: 0.5rem 0.875rem;
+	border-radius: 0.5rem;
+	box-shadow: 0 6px 18px rgba(160,0,109,0.08);
+	transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-primary:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.03);
+}
+
+.btn-primary:active {
+	transform: translateY(0);
+}
+
+.btn-outline {
+	background: transparent;
+	color: var(--theme-dark);
+	padding: 0.45rem 0.9rem;
+	border-radius: 0.5rem;
+	border: 1px solid rgba(74,139,223,0.18);
+	transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.btn-outline:hover {
+	background: rgba(74,139,223,0.04);
+}
+
+/* ===========================
+   Modal animations
+   =========================== */
+
+@keyframes modal-in {
+	from { opacity: 0; transform: translateY(8px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes modal-out {
+	from { opacity: 1; transform: translateY(0) scale(1); }
+	to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+[data-modal-panel].open {
+	animation: modal-in 220ms cubic-bezier(.22,.9,.3,1) both;
+}
+
+[data-modal-panel].closing {
+	animation: modal-out 180ms ease both;
+}
+
+[data-modal-backdrop] {
+	opacity: 0;
+	transition: opacity 220ms ease;
+}
+
+[data-modal-backdrop].open {
+	opacity: 1;
+}
